@@ -14,7 +14,7 @@
 - **图片自动嵌入** — 本地图片自动转为 base64 嵌入，单文件可离线分享
 - **Mermaid 图表** — Markdown 中的 Mermaid 代码块自动渲染（内置本地 mermaid.min.js，离线可用）
 - **侧边栏目录** — 层级嵌套、粘性定位，长文档导航无压力
-- **响应式表格** — 宽表可横向滚动，移动端友好
+- **响应式表格** — 宽表可横向滚动，移动端友好；打印（PDF）时自动折行，长 token 与超长代码行不会被裁掉
 - **交互增强** — 可选 JS 提供滚动进度条、目录高亮、返回顶部
 - **打印优化** — 专门的 `@media print` 样式
 - **浏览器实例复用** — 首次启动后后续转换只需 ~0.5-1s
@@ -340,6 +340,8 @@ Claude，把 README.md 转成 PDF，A4 格式，带交互导航
 | `mermaidSource` | enum | Mermaid 来源 (auto/cdn/local/none) | auto |
 
 其余 PDF 参数（`format`, `landscape`, `scale` 等）与 HTML 工具一致。
+
+**打印不裁切**：表格单元格（`th, td`）与行内 `code` 使用 `overflow-wrap: anywhere`，打印态下 `.table-scroll` 取消横向滚动、`pre` 改为 `pre-wrap`，`th, td` 的 `min-width` 归零。表格或代码块超出页宽时内容在页内折行，不再出现「屏幕可横向滚动、打印时右侧内容被裁掉」的丢字。
 
 **分页质量自检（返回值）：**
 

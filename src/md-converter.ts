@@ -646,6 +646,11 @@ function buildHtml(
       text-align: left;
       vertical-align: top;
       background: #fff;
+      /* 长 token（如 pricing:async:task:{reqId}）在 auto 布局下会撑大所在列的
+         min-content 宽度，使表格总宽超出容器。屏幕上 .table-scroll 可横向滚动，
+         打印时无滚动能力、溢出部分被直接裁掉（丢字）。anywhere 允许任意位置断行，
+         并收窄 min-content 宽度，使表格能收缩进页面宽度。 */
+      overflow-wrap: anywhere;
     }
     th {
       color: #0f172a;
@@ -671,6 +676,7 @@ function buildHtml(
       background: #f1f5f9;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: .92em;
+      overflow-wrap: anywhere;
     }
     pre { overflow: auto; padding: 16px; background: #0f172a; color: #e5e7eb; border-radius: var(--radius); }
     pre code { padding: 0; color: inherit; background: transparent; }
@@ -718,6 +724,12 @@ function buildHtml(
       h2.no-break-before { page-break-before: avoid; }
       a { color: inherit; }
       .table-scroll, table { page-break-inside: avoid; }
+      /* 打印没有横向滚动能力：表格回到正常流并按页面宽度收缩，
+         配合 th, td 的 overflow-wrap: anywhere 保证内容不被裁掉。 */
+      .table-scroll { overflow: visible; }
+      th, td { min-width: 0; }
+      /* pre 的横向滚动在打印时不存在，长行会被裁掉；改为在页宽内折行 */
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; }
       img, blockquote, pre { page-break-inside: avoid; box-shadow: none; }
       .mermaid {
         page-break-inside: avoid;
